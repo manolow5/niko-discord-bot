@@ -1,0 +1,25 @@
+# docker-compose pro ZimaOS — deploy MANUAL (voce sobe quando quiser).
+#
+# 1) Crie um arquivo .env AO LADO deste compose, no ZimaOS, com:
+#       DISCORD_TOKEN=seu_token_aqui
+#    (esse .env fica SO no ZimaOS, nunca vai pro git).
+#
+# 2) Suba (builda a imagem a partir do codigo e inicia em background):
+#       docker compose up -d --build
+#
+# Comandos uteis:
+#   Logs:        docker compose logs -f
+#   Atualizar:   git pull && docker compose up -d --build
+#   Parar:       docker compose down
+#   Reiniciar:   docker compose restart
+
+services:
+  niko-bot:
+    build: .                      # builda usando o Dockerfile deste repo
+    image: niko-discord-bot:local
+    container_name: niko-bot
+    restart: unless-stopped       # sobe sozinho ao ligar o ZimaOS / apos crash
+    env_file:
+      - .env                      # DISCORD_TOKEN (e opcionalmente COMMAND_PREFIX)
+    security_opt:
+      - no-new-privileges:true    # o processo nao pode ganhar privilegios novos

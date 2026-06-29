@@ -1,0 +1,14 @@
+# Nunca mandar pro build da imagem:
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.log
+.git/
+.github/
+.gitignore
+.dockerignore
+docker-compose.yml
+README.md
+LICENSE
