@@ -7,6 +7,11 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends ffmpeg ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
+# Deno: runtime JavaScript que o yt-dlp usa pra resolver os desafios do YouTube.
+# Sem um runtime JS, o YouTube (2025+) serve formatos quebrados/curtos e o audio
+# nao toca. O yt-dlp detecta o binario "deno" no PATH automaticamente.
+COPY --from=denoland/deno:bin /deno /usr/local/bin/deno
+
 # Roda como usuario nao-root (boa pratica de seguranca)
 RUN useradd --create-home --uid 10001 appuser
 
